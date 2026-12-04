@@ -19,6 +19,7 @@ def calcular_valor_final(valor_compra: float, cupom: str = None, e_vip: bool = F
 
     - Cupom 'VERAO10': 10% de desconto no subtotal dos produtos.
     - Cupom 'FESTA20': 20% de desconto no subtotal dos produtos.
+    - Cupom 'BLACK30': 30% de desconto no subtotal dos produtos (Black Friday).
     - Cupons inativos/expirados ('INVERNO20') ou inválidos: lançam ValueError.
     - Frete Grátis: subtotal (após desconto) >= R$ 200,00 ou cliente VIP.
     - Frete Padrão: R$ 20,00 para os demais casos.
@@ -31,6 +32,8 @@ def calcular_valor_final(valor_compra: float, cupom: str = None, e_vip: bool = F
         cupom_limpo = cupom.strip().upper()
         if cupom_limpo in CUPONS_ATIVOS:
             desconto = CUPONS_ATIVOS[cupom_limpo]
+        elif cupom_limpo == "BLACK30":
+            desconto = 0.30
         elif cupom_limpo in CUPONS_EXPIRADOS:
             raise ValueError("O cupom informado esta expirado.")
         else:
